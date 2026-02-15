@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Treat 💖</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+    background-size: 400% 400%;
+    animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    margin-top:80px;
+    color:white;
+    font-size:40px;
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    position:absolute;
+}
+
+#yesBtn{
+    background:#00c853;
+    color:white;
+    left:45%;
+    top:55%;
+}
+
+#noBtn{
+    background:#ff5252;
+    color:white;
+}
+
+.foods{
+    display:none;
+    margin-top:40px;
+}
+
+.food{
+    background:white;
+    margin:10px;
+    padding:12px 20px;
+    border-radius:20px;
+    display:inline-block;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you receive my birthday treat? 🎂</h1>
+
+<button id="yesBtn">YES 💖</button>
+<button id="noBtn">Not today</button>
+
+<div class="foods" id="foodList">
+<h2 style="color:white;">What will you eat? 😋</h2>
+
+<div class="food">🥟 Momo</div>
+<div class="food">🍜 Chowmein</div>
+<div class="food">🍣 Sushi</div>
+<div class="food">🐟 Fish</div>
+<div class="food">🍕 Pizza</div>
+<div class="food">🥙 Fulki</div>
+<div class="food">🥣 Dahipuri</div>
+<div class="food">🍮 Rasmalai</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+const texts = [
+"Not hungry",
+"Next time",
+"Not today",
+"Jheu lagxa 😅",
+"Khanna",
+"Busy",
+"Maybe later",
+"I am dieting",
+"Think again",
+"Are you sure?",
+"Still no?",
+"You cannot escape 😈"
+];
+
+noBtn.addEventListener("mouseover", () => {
+
+    // random position
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // change text
+    noBtn.innerText =
+        texts[Math.floor(Math.random()*texts.length)];
+});
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+
+    // Show food menu
+    document.getElementById("foodList").style.display = "block";
+
+    // Confetti animation (optional if already added)
+    if (typeof confetti !== "undefined") {
+        confetti({
+            particleCount: 150,
+            spread: 90,
+            origin: { y: 0.6 }
+        });
+    }
+
+    // Open WhatsApp after 2 seconds
+    setTimeout(() => {
+        // WhatsApp link with pre-filled message
+        const message = encodeURIComponent(" hunxa, i accept😋🎂");
+        window.open(`https://wa.me/?text=${message}`, "_blank");
+    }, 2000); // 2000ms = 2 seconds
+});
+
+</script>
+
+</body>
+</html>
